@@ -4,27 +4,27 @@ function App() {
   const [materias, setMaterias] = useState([]);
   const [inscripciones, setInscripciones] = useState([]);
 
-  // Estados del formulario
+  
   const [nombre, setNombre] = useState("");
   const [dni, setDni] = useState("");
   const [materiaId, setMateriaId] = useState("");
   const [mensajeError, setMensajeError] = useState("");
 
-  // 1. Consultar materias y cupos (GET /api/materia)
+  
   async function consultarMaterias() {
     const res = await fetch("http://localhost:3005/api/materia");
     const data = await res.json();
     setMaterias(data);
   }
 
-  // 2. Consultar listado de inscripciones (GET /api/inscripciones)
+  
   async function consultarInscripciones() {
     const res = await fetch("http://localhost:3005/api/inscripciones");
     const data = await res.json();
     setInscripciones(data);
   }
 
-  // 3. Enviar formulario de inscripción (POST /api/inscripcion)
+  
   async function inscribirAlumno(e) {
     e.preventDefault();
     setMensajeError("");
@@ -37,13 +37,13 @@ function App() {
 
     const data = await res.json();
 
-    // Si el servidor devolvió un error (sin cupo, duplicado o faltan datos), lo mostramos
+    
     if (!res.ok) {
       setMensajeError(data.error);
       return;
     }
 
-    // Limpiar campos y actualizar listas en pantalla
+    
     setNombre("");
     setDni("");
     setMateriaId("");
@@ -55,7 +55,7 @@ function App() {
     <div style={{ padding: "20px", fontFamily: "sans-serif" }}>
       <h1>Gestion de Inscripciones</h1>
 
-      {/* SECCION 1: CONSULTA DE MATERIAS Y CUPOS */}
+      {}
       <h2>1. Materias y Cupos</h2>
       <button onClick={consultarMaterias}>Consultar Materias y Cupos</button>
       <ul>
@@ -68,7 +68,7 @@ function App() {
 
       <hr />
 
-      {/* SECCION 2: FORMULARIO DE INSCRIPCION */}
+      {}
       <h2>2. Inscribir Alumno</h2>
       <form onSubmit={inscribirAlumno}>
         <div>
@@ -103,12 +103,12 @@ function App() {
         <button type="submit">Inscribir</button>
       </form>
 
-      {/* Mensaje de alerta si falla alguna restricción */}
+      {}
       {mensajeError && <p style={{ color: "red", fontWeight: "bold" }}>{mensajeError}</p>}
 
       <hr />
 
-      {/* SECCION 3: LISTADO DE INSCRIPCIONES */}
+      {}
       <h2>3. Listado de Inscriptos</h2>
       <button onClick={consultarInscripciones}>Actualizar Listado</button>
       <ul>
